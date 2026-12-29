@@ -13,7 +13,10 @@ test('Only legacy publication indexes redirect to the consolidated writing secti
   assert.equal(destination.pathname,'/trabalhos/');assert.equal(destination.hash,'#escrita');
  }
  const r=await get('/trabalhos/');assert.equal(r.status,200);
- const html=await r.text();assert.equal((html.match(/data-record=/g)||[]).length,19);
+ const html=await r.text();assert.equal((html.match(/data-record=/g)||[]).length,24);
+ const records=[...html.matchAll(/data-record="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(records).size,records.length);
+ for(const id of ['apresentacoes-france-brasil','apresentacoes-agenda2030','apresentacoes-educacao','apresentacoes-pibic','recursos-visao-computacional'])assert.ok(records.includes(id),id);
+ assert.match(html,/data-record="escrita-2"[^>]*href="https:\/\/doi\.org\/10\.14295\/rbhcs\.v16i32\.17077"/);
  assert.match(html,/data-record="apresentacoes-montesquieu"[^>]*href="\/montesquieu\/"/);
  assert.ok(!/acesso sob solicitação|available on request/.test(html));
  assert.ok(!html.includes('data-record="em-curso-1"')&&!html.includes('data-record="em-curso-3"'));
@@ -66,4 +69,19 @@ test('Research companion prominently identifies active demonstration data',async
 test('Standalone Radiografia retains noindex and labels illustrative scores',async()=>{
  const r=await get('/iconocracia/radiografia/');assert.equal(r.status,200);const html=await r.text();
  assert.ok(html.includes('id="radiografia-prototype-notice"'));assert.ok(html.includes('não medições validadas'));assert.ok(html.includes('content="noindex,follow"'));
+});
+
+test('Profile distinguishes the research project, doctoral thesis and transnational atlas',async()=>{
+ for(const route of ['/','/sobre/','/trabalhos/','/readme']){
+  const response=await get(route);
+  assert.equal(response.status,200,route);
+  const html=await response.text();
+  for(const name of ['ICONOCRACIA','Mármore à Margem','Mnemosyne Viva'])assert.ok(html.includes(name),route+' '+name);
+  assert.doesNotMatch(html,/ICONOCRACIA: (minha tese|my thesis)|A tese se chama ICONOCRACIA|My thesis is called ICONOCRACIA/i);
+  if(route==='/sobre/'){
+   for(const path of ['sobre.html','marmore-a-margem.html','acervo.html'])assert.ok(html.includes('href="https://iconocracia.com/'+path+'"'),path);
+   assert.match(html,/Na tese de doutorado Mármore à Margem/);
+   assert.match(html,/Mnemosyne Viva is ICONOCRACIA’s transnational atlas/);
+  }
+ }
 });
