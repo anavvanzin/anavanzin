@@ -76,7 +76,11 @@ for (const width of [320,390,768,1024,1440,1599,1600,1920,2048,2560]) {
     expect((await page.goto('/')).status()).toBe(200);
     await ready(page);
     await expect(page.locator('#name')).toBeVisible();
-    expect(await page.locator('img').count()).toBe(25);
+    await expect(page.locator('#postal-letter')).toBeHidden();
+    await expect(page.locator('img:not([src="/assets/postal/logo.webp"])')).toHaveCount(25);
+    await expect(page.locator('img[src="/assets/postal/logo.webp"]')).toHaveCount(2);
+    await expect(page.locator('.brand img')).toHaveAttribute('src','/assets/postal/logo.webp');
+    await expect(page.locator('img.postal-logo')).toHaveAttribute('src','/assets/postal/logo.webp');
     expect(await page.locator('img[src*="ana-reading"]').count()).toBe(0);
     await expect(page.locator('.study-inspiration img')).toHaveAttribute('src','/assets/home/avo-original-color.webp');
     await expect(page.locator('.editorial-portrait img')).toHaveAttribute('src','/assets/ana-portrait.webp');

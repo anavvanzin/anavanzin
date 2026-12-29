@@ -27,11 +27,12 @@ test('drafts and auxiliary pages never enter the sitemap', () => {
   }
 });
 
-test('home não tem overlay de intro; janela externa não altera o conteúdo', async ({ page }) => {
+test('home não tem overlay legado e mensagens externas não alteram o conteúdo', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.fluid-hero')).toBeVisible();
-  await expect(page.locator('#av-loader')).toHaveCount(0);
+  await expect(page.locator('#av-loader, #intro-overlay')).toHaveCount(0);
   await page.evaluate(() => window.postMessage({ type: 'av:intro-finished' }, location.origin));
+  await expect(page.locator('#postal-letter')).toBeHidden({ timeout: 13000 });
+  await expect(page).toHaveURL('/');
   await expect(page.locator('.fluid-hero')).toBeVisible();
   await expect(page.locator('main')).not.toHaveAttribute('inert', '');
 });

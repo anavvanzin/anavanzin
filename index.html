@@ -2,10 +2,29 @@
 <!-- home-v2 · candidato de redesign da home (staging local — NÃO publicar).
      Base: DOM da home publicada (anavanzin.com, variante home-review) +
      coreografia tipográfica do motion-lab (variante B · Lexicón). -->
-<html lang="pt-BR" class="home-review home-v2 v3">
+<html lang="pt-BR" class="home-review home-v2 v3 postal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Decide before first paint. A failed script must never leave the home covered.
+(() => {
+  const root = document.documentElement;
+  let seen = false;
+  try { seen = sessionStorage.getItem('av-intro-seen') === '1'; } catch {}
+  if (seen) {
+    root.dataset.letterEntry = 'seen';
+    return;
+  }
+  if (location.hash || new URLSearchParams(location.search).get('intro') === 'done' ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !window.HTMLDialogElement?.prototype.showModal) return;
+  root.dataset.letterEntry = 'auto';
+  // Deferred scripts run before this event, even when parsing the offline preview is slow.
+  document.addEventListener('DOMContentLoaded', () => { delete root.dataset.letterEntry; }, {once:true});
+})();
+</script>
 <title>ana vanzin · direito · imagem · memória</title>
 <meta name="description" content="Ana Vanzin, advogada e historiadora do direito. Pesquisa sobre alegorias femininas e história da cultura jurídica, com publicações e um Atlas de objetos.">
 <link rel="icon" href="/assets/favicon-32.png">
@@ -23,10 +42,18 @@
 <link rel="stylesheet" href="/assets/home-review.css">
 <link rel="stylesheet" href="/assets/home-v2.3c2872d9729a.css">
 <link rel="stylesheet" href="/assets/hero-composition.css">
+<link rel="stylesheet" href="/assets/postal/capa.css">
+<link rel="stylesheet" href="/assets/postal/carta.css">
+<link rel="preload" as="image" href="/assets/postal/nome.webp">
+<link rel="preload" as="image" href="/assets/postal/logo.webp">
+<noscript><style>
+  .postal .menu-trigger, .postal .lang, .postal.home-v2.v3 .fluid-hero .hero-secondary .index-toggle{display:none}
+  .postal #nav-links{display:flex;flex-flow:row wrap;gap:0 1em}
+</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"ana vanzin · direito & iconografia","url":"https://anavanzin.com/","mainEntity":{"@type":"Person","name":"Ana Vanzin","url":"https://anavanzin.com/","jobTitle":"Advogada e historiadora do direito"}}</script>
 <script src="/assets/av-os.js" defer></script>
-
-
+<script src="/assets/postal/selos.js" defer></script>
+<script src="/assets/postal/carta.js" defer></script>
 <link rel="canonical" href="https://anavanzin.com/">
 <meta name="robots" content="index,follow">
 </head>
@@ -69,7 +96,7 @@
 <a class="skip" href="#main" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
 
 <header class="nav">
-  <a class="brand" href="/" aria-label="Ana Vanzin · início" data-label-pt="Ana Vanzin · início" data-label-en="Ana Vanzin · home">av<span aria-hidden="true">.</span></a>
+  <a class="brand" href="/" aria-label="Ana Vanzin · início" data-label-pt="Ana Vanzin · início" data-label-en="Ana Vanzin · home"><img src="/assets/postal/logo.webp" width="1442" height="2048" alt=""></a>
   <nav class="nav-links" id="nav-links" aria-label="Navegação principal" data-label-pt="Navegação principal" data-label-en="Main navigation">
     <a href="/sobre" data-pt="Sobre" data-en="About">Sobre</a>
     <a data-cursor-label="ver" href="/atlas/">Atlas</a>
@@ -94,46 +121,72 @@
 <main id="main">
 
   <section class="fluid-hero" aria-labelledby="name">
-    <canvas class="fluid" aria-hidden="true"></canvas>
     <div class="hero-left">
-      <div class="hero-inner"><h1 id="name"><a href="/" aria-label="Ana Vanzin · início" data-label-pt="Ana Vanzin · início" data-label-en="Ana Vanzin · home"><span>ana</span><span class="surname">vanzin</span></a></h1></div>
-      <div class="hero-panel">
-        <p class="hero-credential" data-pt="advogada · historiadora do direito · PPGD/UFSC" data-en="lawyer · legal historian · PPGD/UFSC">advogada · historiadora do direito · PPGD/UFSC</p>
-        <p class="signature" data-pt="direito · imagem · memória" data-en="law · image · memory">direito · imagem · memória</p>
-        <div class="hero-copy"><p class="intro" data-pt="Pesquiso a alegoria feminina na história da cultura jurídica." data-en="I research female allegory in the history of legal culture.">Pesquiso a alegoria feminina na história da cultura jurídica.</p></div>
-  <nav class="doors" aria-label="Três caminhos" data-label-pt="Três caminhos" data-label-en="Three paths">
-    <p class="doors-head" data-pt="Três caminhos" data-en="Three paths">Três caminhos</p>
-    <div class="doors-grid">
-      <a class="door" data-cursor-label="entrar" href="/estudar/" aria-label="Estudar · caminhos para pesquisar" data-label-pt="Estudar · caminhos para pesquisar" data-label-en="Study · paths for research">
-        <span class="door-idx" aria-hidden="true">I</span>
-        <span class="word" data-pt="ESTUDAR" data-en="STUDY" data-latin="STVDIUM">ESTUDAR</span>
-        <span class="door-sub" data-pt="caminhos para pesquisar" data-en="paths for research">caminhos para pesquisar</span>
-        <span class="door-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="door" data-cursor-label="entrar" href="/quotes/" aria-label="Trechos · um arquivo de leituras" data-label-pt="Trechos · um arquivo de leituras" data-label-en="Quotes · an archive of reading">
-        <span class="door-idx" aria-hidden="true">II</span>
-        <span class="word" data-pt="TRECHOS" data-en="QUOTES" data-latin="FRAGMENTA">TRECHOS</span>
-        <span class="door-sub" data-pt="um arquivo de leituras" data-en="an archive of reading">um arquivo de leituras</span>
-        <span class="door-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="door" data-cursor-label="entrar" href="/trabalhos" aria-label="Trabalhos · obras e projetos" data-label-pt="Trabalhos · obras e projetos" data-label-en="Works · works and projects">
-        <span class="door-idx" aria-hidden="true">III</span>
-        <span class="word" data-pt="TRABALHOS" data-en="WORKS" data-latin="OPERA">TRABALHOS</span>
-        <span class="door-sub" data-pt="obras e projetos" data-en="works and projects">obras e projetos</span>
-        <span class="door-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </nav>
-        <div class="hero-secondary"><a class="secondary" href="/intro/" aria-label="abracadabra: abertura do site" data-label-pt="abracadabra: abertura do site" data-label-en="abracadabra: site introduction">abracadabra →</a><button class="index-toggle" type="button" aria-expanded="false" aria-controls="site-index" aria-label="abrir index do site" data-label-pt="abrir index do site" data-label-en="open site index">index <svg class="link-arrow" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;max-width:1.25rem;max-height:1.25rem;vertical-align:-.12em;flex-shrink:0"><path d="M7 7 17 17M7 17h10V7"></path></svg></button></div>
+      <div class="hero-inner">
+        <div class="origin" aria-hidden="true">Brasil <svg aria-hidden="true" focusable="false" width="20" height="20"><use href="#edelweiss"/></svg> 1997</div>
+        <h1 id="name"><a href="/" aria-label="Ana Vanzin · início" data-label-pt="Ana Vanzin · início" data-label-en="Ana Vanzin · home"><span>ana</span><span class="surname">vanzin</span></a></h1>
+        <p class="signature">
+          <span data-pt="Direito" data-en="Law">Direito</span>
+          <span aria-hidden="true">✦</span>
+          <span data-pt="Imagem" data-en="Image">Imagem</span>
+          <span aria-hidden="true">✦</span>
+          <span data-pt="Memória" data-en="Memory">Memória</span>
+        </p>
+      </div>
+      <div class="hero-copy"><p class="intro" data-pt="Pesquiso a alegoria feminina na história da cultura jurídica." data-en="I research female allegory in the history of legal culture.">Pesquiso a alegoria feminina na história da cultura jurídica.</p></div>
+      <p class="hero-credential" data-pt="advogada · historiadora do direito · PPGD/UFSC" data-en="lawyer · legal historian · PPGD/UFSC">advogada · historiadora do direito · PPGD/UFSC</p>
+      <div class="hero-secondary">
+        <a class="secondary" href="/intro/">
+          <svg aria-hidden="true" width="23" height="17" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1H23V17H1ZM1 1L12 10L23 1"/></svg>
+          <span data-pt="Abrir carta" data-en="Open letter">Abrir carta</span>
+        </a>
+        <button class="index-toggle" type="button" aria-expanded="false" aria-controls="site-index" aria-label="Abrir índice do site" data-label-pt="Abrir índice do site" data-label-en="open site index"><span data-pt="Índice do site" data-en="Site index">Índice do site</span> <svg class="link-arrow" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;max-width:1.25rem;max-height:1.25rem;vertical-align:-.12em;flex-shrink:0"><path d="M7 7 17 17M7 17h10V7"></path></svg></button>
       </div>
     </div>
-    <div class="hero-project">
-      <a class="project-float" href="https://iconocracia.com" data-cursor-label="entrar" aria-label="ICONOCRACIA · pesquisa" data-label-pt="ICONOCRACIA · pesquisa" data-label-en="ICONOCRACIA · research"><span>ICONOCRACIA</span><span class="project-arrow" aria-hidden="true"><svg class="link-arrow" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;max-width:1.25rem;max-height:1.25rem;vertical-align:-.12em;flex-shrink:0"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a>
-      <p class="project-caption" data-pt="Imagens, poder e cultura jurídica." data-en="Images, power and legal culture.">Imagens, poder e cultura jurídica.</p>
+    <figure class="postal-album" data-cover role="group" aria-label="Marca e selos de Ana Vanzin" data-label-pt="Marca e selos de Ana Vanzin" data-label-en="Ana Vanzin’s logo and stamps">
+      <div class="postal-print">
+        <img class="postal-logo" src="/assets/postal/logo.webp" width="1442" height="2048" fetchpriority="high" draggable="false" alt="A vermelho derrama vinho numa taça preta sobre a palavra vanzin em azul-marinho." data-alt-pt="A vermelho derrama vinho numa taça preta sobre a palavra vanzin em azul-marinho." data-alt-en="A red capital A pours wine into a black glass above the word vanzin in navy blue.">
+        <div class="postal-stamp" role="img" aria-label="Selo Brasil 1997 com a inicial A e uma mão que sustenta uma vela acesa."></div>
+        <span class="postmark" aria-hidden="true"></span>
+      </div>
+      <figcaption>
+        <button class="stamp-prev" type="button" hidden aria-label="Selo anterior" data-label-pt="Selo anterior" data-label-en="Previous stamp"><svg width="26" height="16" aria-hidden="true" focusable="false" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8H24M17 1L24 8L17 15"/></svg></button>
+        <span id="stamp-caption" aria-live="polite" aria-atomic="true">Álbum de selos</span>
+        <button class="stamp-next" type="button" hidden aria-label="Próximo selo" data-label-pt="Próximo selo" data-label-en="Next stamp"><svg width="26" height="16" aria-hidden="true" focusable="false" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8H24M17 1L24 8L17 15"/></svg></button>
+      </figcaption>
+    </figure>
+    <div class="postal-links">
+      <div class="hero-panel">
+        <nav class="doors" aria-label="Três caminhos" data-label-pt="Três caminhos" data-label-en="Three paths">
+          <p class="doors-head" data-pt="Três caminhos" data-en="Three paths">Três caminhos</p>
+          <div class="doors-grid">
+            <a class="door" data-cursor-label="entrar" href="/estudar/" aria-label="Estudar · caminhos para pesquisar" data-label-pt="Estudar · caminhos para pesquisar" data-label-en="Study · paths for research">
+              <span class="door-idx" aria-hidden="true">I</span>
+              <span class="word" data-pt="ESTUDAR" data-en="STUDY" data-latin="STVDIUM">ESTUDAR</span>
+              <span class="door-sub" data-pt="caminhos para pesquisar" data-en="paths for research">caminhos para pesquisar</span>
+              <span class="door-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="door" data-cursor-label="entrar" href="/quotes/" aria-label="Trechos · um arquivo de leituras" data-label-pt="Trechos · um arquivo de leituras" data-label-en="Quotes · an archive of reading">
+              <span class="door-idx" aria-hidden="true">II</span>
+              <span class="word" data-pt="TRECHOS" data-en="QUOTES" data-latin="FRAGMENTA">TRECHOS</span>
+              <span class="door-sub" data-pt="um arquivo de leituras" data-en="an archive of reading">um arquivo de leituras</span>
+              <span class="door-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="door" data-cursor-label="entrar" href="/trabalhos" aria-label="Trabalhos · obras e projetos" data-label-pt="Trabalhos · obras e projetos" data-label-en="Works · works and projects">
+              <span class="door-idx" aria-hidden="true">III</span>
+              <span class="word" data-pt="TRABALHOS" data-en="WORKS" data-latin="OPERA">TRABALHOS</span>
+              <span class="door-sub" data-pt="obras e projetos" data-en="works and projects">obras e projetos</span>
+              <span class="door-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="hero-project">
+        <a class="project-float" href="https://iconocracia.com" data-cursor-label="entrar" aria-label="ICONOCRACIA · pesquisa" data-label-pt="ICONOCRACIA · pesquisa" data-label-en="ICONOCRACIA · research"><span>ICONOCRACIA</span><span class="project-arrow" aria-hidden="true"><svg class="link-arrow" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;width:1em;height:1em;max-width:1.25rem;max-height:1.25rem;vertical-align:-.12em;flex-shrink:0"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a>
+        <p class="project-caption" data-pt="Imagens, poder e cultura jurídica." data-en="Images, power and legal culture.">Imagens, poder e cultura jurídica.</p>
+      </div>
     </div>
   </section>
-
-
 
   <section class="bio" aria-label="Apresentação" data-label-pt="Apresentação" data-label-en="Introduction">
     <div class="bio-grid">
@@ -414,6 +467,12 @@
   
 
 </main>
+
+<dialog id="postal-letter" class="letter-stage" aria-describedby="postal-summary" aria-label="Carta de Ana Vanzin" data-label-pt="Carta de Ana Vanzin" data-label-en="Letter from Ana Vanzin">
+  <span id="postal-summary" hidden data-pt="Um envelope recebe o carimbo de 30 de dezembro de 1997. Ele se abre e revela o nome de Ana Vanzin, que sobe para o cabeçalho." data-en="An envelope is postmarked December 30, 1997. It opens to reveal Ana Vanzin’s name, which moves into the heading.">Um envelope recebe o carimbo de 30 de dezembro de 1997. Ele se abre e revela o nome de Ana Vanzin, que sobe para o cabeçalho.</span>
+  <canvas aria-hidden="true"></canvas>
+  <button type="button" class="letter-skip" autofocus><span data-pt="Pular abertura" data-en="Skip intro">Pular abertura</span> <span aria-hidden="true">×</span></button>
+</dialog>
 
 <dialog class="site-index" id="site-index" aria-labelledby="site-index-title">
   <div class="index-head">

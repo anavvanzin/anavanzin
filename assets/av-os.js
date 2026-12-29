@@ -50,7 +50,9 @@
   var path = location.pathname.replace(/\/index\.html$/, '/');
   if (links) {
     links.querySelectorAll('a').forEach(function (a) {
-      var p = new URL(a.href, location.href).pathname.replace(/\/index\.html$/, '/');
+      var url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      var p = url.pathname.replace(/\/index\.html$/, '/');
       if (p === path) a.setAttribute('aria-current', 'page');
     });
   }
