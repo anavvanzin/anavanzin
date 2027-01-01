@@ -53,3 +53,22 @@ for (const width of [1440,390,320]) {
     expect(failedAssets).toEqual([]);
   });
 }
+
+test('Mentoria: direct links from the original Worker land below the sticky header', async ({page, baseURL}) => {
+  const origin = new URL(baseURL).origin;
+  await page.route(url => url.origin !== origin, route => route.abort('blockedbyclient'));
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  for (const [fragment, width, height] of [['guia', 320, 568], ['casos', 390, 844], ['mentoria', 1024, 768]]) {
+    // A fresh navigation also exercises layout shifts while fonts and images load.
+    await page.goto('about:blank');
+    await page.setViewportSize({width, height});
+    await page.goto('/mentoria/#' + fragment);
+    await page.evaluate(() => document.fonts.ready);
+    const target = page.locator('#' + fragment);
+    await expect(target).toBeInViewport();
+    await expect(target).toHaveCSS('opacity', '1');
+    await expect.poll(() => target.evaluate(el =>
+      el.getBoundingClientRect().top >= document.querySelector('header').getBoundingClientRect().bottom
+    )).toBe(true);
+  }
+});
