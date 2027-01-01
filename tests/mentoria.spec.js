@@ -22,6 +22,13 @@ const VIEWPORTS = [
   { name: 'Desktop Large (1440px)', width: 1440, height: 900 },
 ];
 
+// Exercise only the local release, including its own fonts and illustrations.
+test.beforeEach(async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error('Mentoria tests require a local baseURL');
+  const origin = new URL(baseURL).origin;
+  await page.route(url => url.origin !== origin, route => route.abort('blockedbyclient'));
+});
+
 test.describe('Frente 1: Mentoria PPG — Tier 1: Route Integrity & Feature Coverage', () => {
 
   test('T1.1: /mentoria/ resolves with HTTP 200, valid canonical and metadata', async ({ page }) => {
@@ -38,6 +45,12 @@ test.describe('Frente 1: Mentoria PPG — Tier 1: Route Integrity & Feature Cove
     await expect(canonical).toHaveCount(1);
     const canonicalHref = await canonical.getAttribute('href');
     expect(canonicalHref).toMatch(/^https:\/\/mentoria\.anavanzin\.com\/?$/);
+
+    const hero = 'https://anavanzin.com/assets/mentoria/engraving-hero.png';
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://mentoria.anavanzin.com/');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', hero);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', hero);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
 
     // Meta description verification
     const metaDesc = page.locator('meta[name="description"]');
@@ -63,20 +76,18 @@ test.describe('Frente 1: Mentoria PPG — Tier 1: Route Integrity & Feature Cove
 
     await page.goto('/mentoria/');
 
-    // Verify all <img> elements on the page have loaded properly
+    // Include decorative images and those outside the initial viewport.
     const images = page.locator('img');
-    const imgCount = await images.count();
-    expect(imgCount).toBeGreaterThan(0);
-
-    for (let i = 0; i < imgCount; i++) {
-      const img = images.nth(i);
-      const isVisible = await img.isVisible();
-      if (isVisible) {
-        const naturalWidth = await img.evaluate((el) => (el instanceof HTMLImageElement ? el.naturalWidth : 0));
-        expect(naturalWidth).toBeGreaterThan(0);
-      }
-    }
-
+    await expect(images).toHaveCount(11);
+    const loaded = await images.evaluateAll(nodes => Promise.all(nodes.map(async img => {
+      if (!(img instanceof HTMLImageElement)) throw new Error('Expected an image');
+      await img.decode();
+      return img.currentSrc;
+    })));
+    const originals = ['edelweiss-seal', 'edelweiss-flourish', 'edelweiss-flower', 'engraving-hero', 'work-council'];
+    expect(new Set(loaded)).toEqual(new Set(originals.map(name =>
+      new URL('/assets/mentoria/' + name + '.png', page.url()).href
+    )));
     expect(failedImageUrls).toEqual([]);
   });
 
@@ -147,6 +158,7 @@ test.describe('Frente 1: Mentoria PPG — Tier 3: Content Fidelity & Pricing Ver
 
   test('T3.1: All 4 pricing tiers are transparently displayed with exact figures', async ({ page }) => {
     await page.goto('/mentoria/');
+    await expect(page.locator('.price-val')).toHaveText(['R$ 550', 'R$ 1.690', 'R$ 2.590', 'R$ 390']);
     const content = await page.locator('body').innerText();
 
     // 01. Leitura Crítica & Parecer de Projeto — R$ 550
