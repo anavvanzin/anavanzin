@@ -110,7 +110,13 @@ test.describe('Frente 1: Mentoria PPG — Tier 2: Boundary & Corner Cases + Ecos
     expect(colophonText).toMatch(/ARQUITETURA DIGITAL AUTORAL/i);
 
     const targetHref = await colophonLink.getAttribute('href');
-    expect(targetHref).toMatch(/(\/studio|https:\/\/anavanzin\.com\/studio)/);
+    expect(targetHref).toBe('https://anavanzin.com/studio/');
+    // A relative path passes on the main domain but fails on the canonical subdomain.
+    const studioLinks = await page.locator('a[href*="studio"]').evaluateAll(
+      links => links.map(link => new URL(link.getAttribute('href'), 'https://mentoria.anavanzin.com/').href)
+    );
+    expect(studioLinks).toHaveLength(2);
+    expect(studioLinks.every(url => url === 'https://anavanzin.com/studio/')).toBe(true);
   });
 
   test('T2.2: Cross-navigation links to open methodology repositories /estudar/ and /metodologia/', async ({ page }) => {
