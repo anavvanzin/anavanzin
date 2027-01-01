@@ -1,0 +1,6 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mentoria-ppg",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-08"
+}

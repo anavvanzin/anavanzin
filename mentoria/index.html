@@ -159,6 +159,8 @@
 
   /* ---------- section head ---------- */
   section.block{padding:clamp(56px,7vw,96px) 0 0}
+  /* Keep legacy Mentoria links below the sticky, wrapping masthead. */
+  #casos,#guia,#mentoria{scroll-margin-top:clamp(9rem,18rem - 9vw,15rem)}
   .section-head{text-align:center;margin-bottom:clamp(36px,4vw,52px)}
   .section-title{font-family:var(--serif-display);font-size:clamp(32px,3.8vw,48px);font-weight:400;letter-spacing:-.01em}
   .section-head .flourish{margin:18px auto 0}
@@ -618,7 +620,7 @@
 
   <!-- COMPARATIVE PRACTICAL SECTION: Substituição de depoimentos em verificação -->
   <section class="block" id="pratica" aria-labelledby="pratica-title">
-    <div class="section-head">
+    <div class="section-head" id="casos">
       <h2 class="section-title" id="pratica-title">Na prática · O que a banca realmente avalia</h2>
       <img class="flourish" src="/assets/mentoria/edelweiss-flourish.png" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../assets/mentoria/edelweiss-flourish.png';}">
     </div>
@@ -731,7 +733,7 @@
 
   <!-- LEAD MAGNET: Conexão viva com /estudar/ e /metodologia/ -->
   <section class="block" id="acervos" aria-label="Acervos abertos de metodologia e estudo">
-    <div class="guide reveal">
+    <div class="guide reveal" id="guia">
       <div>
         <p class="lbl">Acesso Aberto · Sem Cadastro</p>
         <h2>Sistemas reais desenvolvidos para pesquisar sem colapsar</h2>
@@ -759,7 +761,7 @@
 
   <!-- PRICING & FORMATOS: Escada de 4 Formatos com Preços Transparentes -->
   <section class="block" id="formatos" aria-labelledby="formatos-title">
-    <div class="section-head">
+    <div class="section-head" id="mentoria">
       <h2 class="section-title" id="formatos-title">Formatos de acompanhamento &amp; investimento</h2>
       <img class="flourish" src="/assets/mentoria/edelweiss-flourish.png" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../assets/mentoria/edelweiss-flourish.png';}">
     </div>
